@@ -663,6 +663,8 @@ if full_profile then
 
     basedpyright = {},
 
+    rust_analyzer = {},
+
     jsonls = {},
 
     yamlls = {},
@@ -760,7 +762,7 @@ if full_profile then
       bash = { 'shfmt' },
       -- lsp_format = 'never': jdtls must never format Java
       java = { 'google-java-format', lsp_format = 'never' },
-      -- rust = { 'rustfmt' },
+      rust = { 'rustfmt' },
       -- Conform can also run multiple formatters sequentially
       -- python = { "isort", "black" },
       --

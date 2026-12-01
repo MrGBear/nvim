@@ -46,6 +46,10 @@ let
         lua-language-server
         nixd
         basedpyright
+        rust-analyzer
+        cargo
+        rustc
+        rustfmt
         vscode-langservers-extracted
         yaml-language-server
         lemminx

@@ -38,6 +38,10 @@ return {
       check_executables {
         'nixd',
         'basedpyright-langserver',
+        'rust-analyzer',
+        'cargo',
+        'rustc',
+        'rustfmt',
         'vscode-json-language-server',
         'yaml-language-server',
         'lemminx',
