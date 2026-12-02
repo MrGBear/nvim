@@ -17,6 +17,7 @@ lint.linters.markdownlint.args = {
   'MD033',
   'MD041',
   'MD045',
+  'MD060',
   '--',
 }
 
