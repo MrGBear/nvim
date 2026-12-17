@@ -244,16 +244,22 @@ do
   vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
   vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
+  -- Ctrl-L is already used for split navigation.
+  vim.keymap.set('n', '<leader>mc', function()
+    local namespace = vim.api.nvim_create_namespace 'nvim.multicursor'
+    vim.api.nvim_buf_clear_namespace(0, namespace, 0, -1)
+  end, { desc = 'Clear multicursors' })
+
   -- [[ Basic Autocommands ]]
   --  See `:help lua-guide-autocommands`
 
   -- Highlight when yanking (copying) text
   --  Try it with `yap` in normal mode
-  --  See `:help vim.hl.on_yank()`
+  --  See `:help vim.hl.hl_op()`
   vim.api.nvim_create_autocmd('TextYankPost', {
     desc = 'Highlight when yanking (copying) text',
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-    callback = function() vim.hl.on_yank() end,
+    callback = function() vim.hl.hl_op() end,
   })
 end
 
@@ -386,7 +392,7 @@ do
   --  - yiiq - [Y]ank [I]nside [I]+1 [Q]uote
   --  - ci'  - [C]hange [I]nside [']quote
   require('mini.ai').setup {
-    -- NOTE: Avoid conflicts with the built-in incremental selection mappings on Neovim>=0.12 (see `:help treesitter-incremental-selection`)
+    -- Avoid conflicts with `:help treesitter-incremental-selection`.
     mappings = {
       around_next = 'aa',
       inside_next = 'ii',

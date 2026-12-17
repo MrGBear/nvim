@@ -3,7 +3,7 @@
 > [!NOTE] Attribution
 > I started with this config from the original [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim) and then adapted it to use the nix-wrapper like in [kickstart-nix.nvim](https://github.com/nix-community/kickstart-nix.nvim)
 
-Neovim >= 0.12 with plugins, parsers and runtime tools supplied by Nix.
+Neovim >= 0.13 with plugins, parsers and runtime tools supplied by Nix.
 
 ## Run and develop
 

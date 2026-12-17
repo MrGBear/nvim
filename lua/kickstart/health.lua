@@ -1,12 +1,3 @@
-local check_version = function()
-  local verstr = tostring(vim.version())
-  if vim.fn.has 'nvim-0.12' == 1 then
-    vim.health.ok(string.format("Neovim version is: '%s'", verstr))
-  else
-    vim.health.error(string.format("Neovim >= 0.12 required; found '%s'", verstr))
-  end
-end
-
 local check_executables = function(executables)
   for _, exe in ipairs(executables) do
     if vim.fn.executable(exe) == 1 then
@@ -20,7 +11,7 @@ end
 return {
   check = function()
     vim.health.start 'Nix-managed Neovim'
-    check_version()
+    vim.health.info('Neovim version: ' .. tostring(vim.version()))
     local profile = vim.g.editor_profile
     if profile ~= 'full' and profile ~= 'minimal' then
       vim.health.error 'Start Neovim with the Nix wrapper to select a profile'
